@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7eee2"><title>The Calligrapher’s Studio · Рукописные работы</title>
+<link rel="preload" href="hero.webp" as="image"><link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+</head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="pen" viewBox="0 0 32 32"><path d="M25 3l4 4-6 6-4-4zM19 9 8 12 3 29l17-5 3-11M3 29l9-9M17 7l8 8"/><circle cx="13.8" cy="18.2" r="2.3"/></symbol>
+<symbol id="user" viewBox="0 0 32 32"><circle cx="16" cy="10" r="6.1"/><path d="M5 28v-2a11 8 0 0 1 22 0v2"/></symbol>
+<symbol id="book" viewBox="0 0 32 32"><rect x="6" y="3" width="21" height="26" rx="3"/><path d="M3 8h6M3 13h6M3 19h6M3 24h6M14 9h8M14 14h8M14 19h5"/></symbol>
+<symbol id="time" viewBox="0 0 32 32"><path d="M28 15a12 12 0 1 0-5 11M16 8v9l6 2M24 13l4 4 3-5"/></symbol>
+<symbol id="star" viewBox="0 0 32 32"><path d="m16 2 4.3 9 10 1.4-7.3 7 1.8 10-8.8-5-8.8 5 1.8-10-7.3-7L12 11z"/></symbol>
+<symbol id="shield" viewBox="0 0 32 32"><path d="M16 2Q10 6 4 7v7q0 10 12 16 12-6 12-16V7Q22 6 16 2ZM10 15l4 4 8-8"/></symbol>
+<symbol id="list" viewBox="0 0 32 32"><path d="M4 8h24M4 16h24M4 24h24"/></symbol>
+<symbol id="close" viewBox="0 0 32 32"><path d="m6 6 20 20M26 6 6 26"/></symbol>
+<symbol id="file" viewBox="0 0 32 32"><path d="M6 3h13l7 7v19H6zM18 3v8h8M11 16h10M11 21h10"/></symbol>
+<symbol id="send" viewBox="0 0 32 32"><path d="M2 14 29 3l-5 26-10-8-5 4 1-7zM10 18l12-9-8 12"/></symbol>
+</defs></svg>
+<header><div class="wrap bar">
+<button class="brand" data-go="home" aria-label="Главная"><img src="logo.webp" alt="The Calligrapher’s Studio"></button>
+<nav><button data-go="services">Услуги</button><button data-go="price">Прайс-лист</button><button data-go="gallery:0">Примеры работ</button><button data-go="orders:0">Мои заказы</button></nav>
+<button data-go="profile" aria-label="Личный кабинет" class="outline account"><svg><use href="#user"/></svg><span>Личный кабинет</span></button>
+<button class="menu" data-go="menu" aria-label="Меню"><svg><use href="#list"/></svg></button>
+</div></header>
+<main>
+<section class="hero">
+<div class="photo"></div>
+<div class="wrap copy">
+<h1><span>Препод требует<svg class="rays" viewBox="0 0 68 64"><path d="M8 36 16 4M25 43 52 15M36 58 64 51"/></svg></span>
+<br><em class="stroke">конспект от руки,</em><br><em class="last">а времени нет?<svg class="under" viewBox="0 0 320 35"><path pathLength="1" d="M3 30 Q116 -11 248 13 Q287 21 240 18 Q173 13 130 23 Q288 -3 315 24 Q316 28 297 29"/></svg></em></h1>
+<p>Перепишем лекции, рефераты и другие<br class="wide"> работы аккуратным почерком. <i>Даже&nbsp;вашим.</i></p>
+<div class="ctas"><button class="primary" data-go="start"><svg><use href="#pen"/></svg>Оформить заказ</button><button class="outline" data-go="calc">Рассчитать цену</button></div>
+</div>
+</section>
+<div class="perks wrap">
+<div><svg><use href="#book"/></svg><span>Свои тетради<br>и ручки</span></div>
+<div><svg><use href="#pen"/></svg><span>Стандартный или<br>ваш почерк</span></div>
+<div><svg><use href="#time"/></svg><span>Срок готовности<br>по договорённости</span></div>
+<div><svg><use href="#shield"/></svg><span>Проверка оплаты<br>администратором</span></div>
+</div>
+<section class="wrap services" id="services">
+<div class="ornament">✦</div><h2>Что нужно <i>написать?</i></h2>
+<div id="work"></div>
+</section>
+<section class="wrap faq">
+<div class="ornament">✦</div><h2>Вопросы <i>и ответы</i></h2>
+<details><summary>Как робот повторит мой почерк?</summary><p>Выберите «Добавить мой почерк» и отправьте образец администратору в личные сообщения. После подтверждения почерк останется в базе для следующих заказов.</p></details>
+<details><summary>Что делать, если нет готового текста?</summary><p>При оформлении выберите «Нет текста», укажите тему и объём. К заказу добавится стоимость подготовки текста по действующему прайсу.</p></details>
+<details><summary>Как считается объём работы?</summary><p>Одна страница исходного текста занимает две тетрадные страницы или одну сторону А4. Отправьте PDF, DOCX или фотографии. Один кадр считается одной страницей.</p></details>
+<details><summary>Как оплатить и получить заказ?</summary><p>Нажмите «Перейти к оплате в боте». В личном чате с ботом вы получите счёт и реквизиты СБП. После перевода нажмите «Я оплатил» и отправьте чек в том же чате. Администратор проверит перевод. Можно забрать работу самостоятельно или договориться о доставке отдельно.</p></details>
+</section></main>
+<footer><div class="wrap"><img src="logo.webp" alt="The Calligrapher’s Studio"><button class="outline" data-go="contact"><svg><use href="#send"/></svg>Связаться со студией</button><button hidden id="admin" data-go="admin">Управление</button><small id="state"></small></div></footer>
+<dialog id="panel" aria-labelledby="heading"><div class="top"><img src="logo.webp" alt="Студия"><button aria-label="Закрыть" data-go="home"><svg><use href="#close"/></svg></button></div>
+<div id="page"></div><div role="alert" id="error"></div></dialog>
+</body></html>
