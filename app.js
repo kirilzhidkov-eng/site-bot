@@ -1,6 +1,14 @@
 "use strict";
 const $=q=>document.querySelector(q), panel=$('#panel'),page=$('#page'),err=$('#error');
 const live=document.body.hasAttribute('data-live');
+const pagesMode=live&&location.hostname.endsWith('.github.io');
+const pageBot=new URLSearchParams(location.search).get('studio_bot')||'';
+function toChat(payload){
+ if(!info.bot){notice('Откройте студию из нового сообщения бота после команды /start.');panel.close();return}
+ const url='https://t.me/'+info.bot+'?start='+payload;
+ if(tg?.openTelegramLink&&init){tg.openTelegramLink(url);tg.close?.()}
+ else window.location.assign(url)
+}
 let tg, init=new URLSearchParams(location.hash.slice(1)).get('tgWebAppData')||'';
 function notice(text){
  const n=$('#notice');
@@ -86,7 +94,7 @@ function calculator(order=false,kind='essay'){
  form.onsubmit=e=>{e.preventDefault();const d=data();if(order){if(live){
  if(!info.bot){err.textContent='Не удалось подключиться к боту. Обновите страницу.';return}
  const args=['web',d.kind,d.paper,d.style,d.sleeve?1:0,d.ink==='Синяя'?'blue':'black',d.take==='Самовывоз'?'self':'delivery',d.topic?Number(d.pages):0].join('_');
- window.location.assign('https://t.me/'+info.bot+'?start='+args);
+ toChat(args);
  return
 }
 demo.unshift({...d,...calculate(d)});lastCalc=null;showExample(d)}else{lastCalc=d;go('kind:'+d.kind)}}
@@ -214,6 +222,11 @@ async function go(a,body){
  if(a==='calc')return calculator();
  if(a.startsWith('https://t.me/')){link(a);if(init&&a.includes('?start=pay_'))tg?.close();return}
  if(a.startsWith('kind:')){chosen=a.split(':')[1];if(lastCalc)lastCalc.kind=chosen;a='start'}
+ if(pagesMode){
+  if(a==='price')return rateTable();
+  if(a==='start'){calculator(true,chosen||'essay');chosen='';return}
+  return toChat('studio_'+({'orders:0':'orders','gallery:0':'gallery',profile:'profile'}[a]||'contact'))
+ }
  if(a==='price'&&(!live||!init))return rateTable();
  if(a==='contact'&&info.contact)return link(info.contact);
  if(!live)return preview(a);
@@ -232,6 +245,12 @@ panel.addEventListener('click',e=>{if(e.target===panel){const b=panel.getBoundin
 services();
 async function boot(){
  if(!live){$('#state').textContent='Демоверсия · заказы и платежи не отправляются';return}
+ if(pagesMode){
+  if(/^[A-Za-z0-9_]{5,32}$/.test(pageBot))info.bot=pageBot;
+  else notice('Для заказа откройте студию через /start в Telegram.');
+  $('#state').textContent='Предварительные цены. Итоговый счёт и загрузка файлов — в чате бота.';
+  return
+ }
  if(!tg&&!init){
   for(let i=0;i<20&&!tg;i++)await new Promise(r=>setTimeout(r,100));
  }
